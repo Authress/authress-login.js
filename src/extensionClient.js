@@ -131,7 +131,7 @@ class ExtensionClient {
     }
     const url = new URL(this.authressCustomDomain);
 
-    const { codeVerifier, codeChallenge } = jwtManager.getAuthCodes();
+    const { codeVerifier, codeChallenge } = await jwtManager.getAuthCodes();
 
     const redirectUrl = redirectUrlOverride || windowManager.getCurrentLocation().href;
     localStorage.setItem(AuthenticationRequestNonceKey, JSON.stringify({ codeVerifier, redirectUrl }));
