@@ -35,7 +35,7 @@ function recordCookieWrites() {
   Object.defineProperty(document, 'cookie', {
     configurable: true,
     get: () => originalDescriptor.get.call(document),
-    set: value => {
+    set(value) {
       writes.push(value);
       originalDescriptor.set.call(document, value);
     }
@@ -268,7 +268,7 @@ describe('login SDK token storage and transport, current behavior before PQC cha
   describe('Authorization Bearer header', () => {
     let httpGetSpy;
 
-    async function loginWithStoredTokens({ accessToken, idToken }) {
+    function loginWithStoredTokens({ accessToken, idToken }) {
       userIdentityTokenStorageManager.setAuthorizationToken(accessToken, fixtureTokenExpiry);
       userIdentityTokenStorageManager.set(idToken, fixtureTokenExpiry);
       httpGetSpy = vi.spyOn(loginClient.httpClient, 'get').mockResolvedValue({ data: { devices: [] } });
